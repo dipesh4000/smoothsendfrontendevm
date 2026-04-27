@@ -1,6 +1,8 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Menu, X, Wallet } from "lucide-react"
 import { useWeb3 } from "@/contexts/web3-context"
@@ -8,13 +10,10 @@ import { RelayerStatus } from "@/components/RelayerStatus"
 
 export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const pathname = usePathname()
   const { isConnected, isConnecting, userAddress, connectWallet, disconnectWallet } = useWeb3()
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen)
-
-  const handleJoinWaitlist = () => {
-    window.open('https://forms.gle/your-waitlist-form', '_blank')
-  }
 
   const handleConnectWallet = () => {
     if (isConnected) {
@@ -25,21 +24,23 @@ export function Navigation() {
   }
 
   const navItems = [
-    { label: "Transfer", href: "#gasless-transfer-widget", description: "Send USDC without gas fees" },
-    { label: "Features", href: "#features-heading", description: "Learn about gasless transfers" },
-    { label: "Stats", href: "#stats-heading", description: "View network statistics" }
+    { label: "Transfer", href: "/transfer" },
+    { label: "Ecosystem", href: "/ecosystem" },
+    { label: "Docs", href: "/docs" }
   ]
+
+  const isActive = (href: string) => pathname === href
 
   return (
     <nav
-      className="relative z-20 bg-black/40 backdrop-blur-xl border-b border-white/5 nav-backdrop"
+      className="relative z-20 bg-black/40 backdrop-blur-xl border-b border-white/5 nav-backdrop sticky top-0"
       role="navigation"
       aria-label="Main navigation"
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <div className="flex items-center space-x-2 flex-shrink-0">
+          <Link href="/" className="flex items-center space-x-2 flex-shrink-0 hover:opacity-80 transition-opacity">
             <picture>
               <source media="(prefers-color-scheme: dark)" srcSet="/Logo Dark.png" />
               <img
@@ -51,26 +52,23 @@ export function Navigation() {
               />
             </picture>
             <span className="text-xl font-bold text-white">SmoothSend</span>
-          </div>
+          </Link>
 
           {/* Desktop Navigation - Centered */}
           <div className="hidden md:flex items-center justify-center flex-1">
             <div className="flex items-center space-x-1">
               {navItems.map((item) => (
-                <Button
+                <Link
                   key={item.label}
-                  variant="ghost"
-                  className="text-white hover:text-primary hover:bg-white/10 transition-all duration-200 hover:shadow-lg hover:scale-105 focus-visible-emerald px-4 py-2"
-                  aria-label={item.description}
-                  onClick={() => {
-                    const element = document.getElementById(item.href.substring(1))
-                    if (element) {
-                      element.scrollIntoView({ behavior: 'smooth' })
-                    }
-                  }}
+                  href={item.href}
+                  className={`px-4 py-2 rounded-lg transition-all duration-200 font-medium ${
+                    isActive(item.href)
+                      ? "text-primary bg-white/10"
+                      : "text-white hover:text-primary hover:bg-white/10"
+                  }`}
                 >
                   {item.label}
-                </Button>
+                </Link>
               ))}
             </div>
           </div>
@@ -124,21 +122,18 @@ export function Navigation() {
           <div className="md:hidden py-4 border-t border-white/10">
             <div className="flex flex-col space-y-2">
               {navItems.map((item) => (
-                <Button
+                <Link
                   key={item.label}
-                  variant="ghost"
-                  onClick={() => {
-                    const element = document.getElementById(item.href.substring(1))
-                    if (element) {
-                      element.scrollIntoView({ behavior: 'smooth' })
-                    }
-                    setIsMenuOpen(false) // Close menu after navigation
-                  }}
-                  className="text-white hover:text-primary hover:bg-white/10 justify-start focus-visible-emerald"
-                  aria-label={item.description}
+                  href={item.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`px-4 py-2 rounded-lg transition-all duration-200 font-medium block ${
+                    isActive(item.href)
+                      ? "text-primary bg-white/10"
+                      : "text-white hover:text-primary hover:bg-white/10"
+                  }`}
                 >
                   {item.label}
-                </Button>
+                </Link>
               ))}
 
               <Button
@@ -147,7 +142,7 @@ export function Navigation() {
                   setIsMenuOpen(false)
                 }}
                 disabled={isConnecting}
-                className="bg-gradient-to-r from-[#10b981] via-[#14b8a6] to-[#06b6d4] hover:from-[#059669] hover:via-[#0f9b8e] hover:to-[#0891b2] text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 focus-visible-emerald active:scale-95 flex items-center justify-start gap-2 mt-2"
+                className="bg-gradient-to-r from-[#10b981] via-[#14b8a6] to-[#06b6d4] hover:from-[#059669] hover:via-[#0f9b8e] hover:to-[#0891b2] text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 focus-visible-emerald active:scale-95 flex items-center justify-start gap-2 mt-2 w-full"
                 aria-label={isConnected ? "Disconnect wallet" : "Connect wallet to start gasless transfers"}
               >
                 {isConnecting ? (
@@ -174,3 +169,4 @@ export function Navigation() {
     </nav>
   )
 }
+

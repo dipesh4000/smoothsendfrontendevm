@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Web3Provider } from "@/contexts/web3-context";
+import { Navigation } from "@/components/navigation";
+import { RelayerStatusBar } from "@/components/RelayerStatusBar";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -162,6 +164,8 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Web3Provider>
+          <RelayerStatusBar />
+          <Navigation />
           {children}
         </Web3Provider>
       </body>
