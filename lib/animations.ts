@@ -1,7 +1,6 @@
-// Animation variants for Framer Motion
-// Centralized animation definitions for consistent transitions across app
+import { Variants } from "framer-motion";
 
-export const pageVariants = {
+export const pageVariants: Variants = {
   initial: {
     opacity: 0,
     y: 20,
@@ -24,7 +23,7 @@ export const pageVariants = {
   },
 };
 
-export const containerVariants = {
+export const containerVariants: Variants = {
   initial: { opacity: 0 },
   animate: {
     opacity: 1,
@@ -35,7 +34,7 @@ export const containerVariants = {
   },
 };
 
-export const itemVariants = {
+export const itemVariants: Variants = {
   initial: { opacity: 0, y: 20 },
   animate: {
     opacity: 1,
@@ -47,7 +46,7 @@ export const itemVariants = {
   },
 };
 
-export const fadeInVariants = {
+export const fadeInVariants: Variants = {
   initial: { opacity: 0 },
   animate: {
     opacity: 1,
@@ -55,7 +54,7 @@ export const fadeInVariants = {
   },
 };
 
-export const scaleInVariants = {
+export const scaleInVariants: Variants = {
   initial: { opacity: 0, scale: 0.95 },
   animate: {
     opacity: 1,
@@ -67,7 +66,7 @@ export const scaleInVariants = {
   },
 };
 
-export const slideInFromLeftVariants = {
+export const slideInFromLeftVariants: Variants = {
   initial: { opacity: 0, x: -30 },
   animate: {
     opacity: 1,
@@ -79,7 +78,7 @@ export const slideInFromLeftVariants = {
   },
 };
 
-export const slideInFromRightVariants = {
+export const slideInFromRightVariants: Variants = {
   initial: { opacity: 0, x: 30 },
   animate: {
     opacity: 1,

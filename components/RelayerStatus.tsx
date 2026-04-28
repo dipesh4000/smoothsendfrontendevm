@@ -12,40 +12,14 @@ export function RelayerStatus({ className = '' }: RelayerStatusProps) {
   const [lastCheck, setLastCheck] = useState<Date>(new Date())
 
   const checkRelayerStatus = async () => {
-    try {
-      const endpoint = getRelayerEndpoint('/health')
-      const controller = new AbortController()
-      const timeoutId = setTimeout(() => controller.abort(), 5000) // 5 second timeout
-
-      const response = await fetch(endpoint, {
-        signal: controller.signal,
-        cache: 'no-store'
-      })
-      
-      clearTimeout(timeoutId)
-      
-      if (response.ok) {
-        setIsOnline(true)
-      } else {
-        setIsOnline(false)
-      }
-    } catch (error) {
-      // Relayer is offline or unreachable
-      setIsOnline(false)
-    }
-    
-    setLastCheck(new Date())
+    // Mocking online status for the frontend UI demo
+    setIsOnline(true);
+    setLastCheck(new Date());
   }
 
-  // Check status on mount and every 30 seconds
+  // Check status on mount
   useEffect(() => {
     checkRelayerStatus()
-    
-    const interval = setInterval(() => {
-      checkRelayerStatus()
-    }, 30000) // Check every 30 seconds
-
-    return () => clearInterval(interval)
   }, [])
 
   if (isOnline === null) {

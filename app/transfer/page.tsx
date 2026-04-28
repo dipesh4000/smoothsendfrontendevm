@@ -8,20 +8,17 @@ import { ClientOnly } from "@/components/ui/client-only";
 import { StatusNotification } from "@/components/status-notification";
 import { itemVariants, containerVariants } from "@/lib/animations";
 
-export const metadata = {
-  title: "Gasless Transfer | SmoothSend",
-  description: "Send USDC and USDT without paying gas fees across Aptos, Arbitrum, Base, and Avalanche.",
-};
+
 
 export default function TransferPage() {
   return (
     <PageTransition>
-      <PageLayout className="bg-gradient-to-b from-[#0B0C15] to-[#1E2030]">
+      <PageLayout>
         <ClientOnly>
           <StatusNotification />
         </ClientOnly>
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
           <motion.div
             className="max-w-2xl mx-auto"
             variants={containerVariants}
@@ -30,10 +27,10 @@ export default function TransferPage() {
           >
             {/* Page Header */}
             <motion.div className="text-center mb-12" variants={itemVariants}>
-              <h1 className="text-5xl sm:text-6xl font-bold mb-4 text-white">
+              <h1 className="text-5xl sm:text-6xl font-display font-bold mb-4 text-foreground tracking-tight">
                 Gasless Transfers
               </h1>
-              <p className="text-lg text-gray-400">
+              <p className="text-lg text-textSecondary">
                 Send USDC and USDT across multiple blockchains without paying gas fees.
               </p>
             </motion.div>

@@ -4,67 +4,35 @@
 
 @layer base {
   :root {
-    /* Deep Space Palette (Light Mode - mostly for fallback, we want dark mode default) */
-    --background: #0B0C15;
-    --foreground: #E2E8F0;
-
-    --card: #13141F;
-    --card-foreground: #E2E8F0;
-
-    --popover: #13141F;
-    --popover-foreground: #E2E8F0;
-
+    --background: #0D0E12;
+    --foreground: #FFFFFF;
+    
+    --card: #12141A;
+    --card-foreground: #FFFFFF;
+    
+    --popover: #12141A;
+    --popover-foreground: #FFFFFF;
+    
     --primary: #7595FF;
-    --primary-foreground: #0B0C15;
-
-    --secondary: #1E2030;
-    --secondary-foreground: #E2E8F0;
-
-    --muted: #1E2030;
-    --muted-foreground: #94A3B8;
-
-    --accent: #2D3142;
-    --accent-foreground: #E2E8F0;
-
+    --primary-foreground: #0D0E12;
+    
+    --secondary: #163188;
+    --secondary-foreground: #FFFFFF;
+    
+    --muted: #12141A;
+    --muted-foreground: #AEB3C2;
+    
+    --accent: #163188;
+    --accent-foreground: #FFFFFF;
+    
     --destructive: #EF4444;
-    --destructive-foreground: #F8FAFC;
-
-    --border: #2D3142;
-    --input: #1E2030;
+    --destructive-foreground: #FFFFFF;
+    
+    --border: rgba(255, 255, 255, 0.06);
+    --input: rgba(255, 255, 255, 0.06);
     --ring: #7595FF;
-
-    --radius: 1rem;
-  }
-
-  .dark {
-    /* Deep Space Palette (Dark Mode - Primary) */
-    --background: #0B0C15;
-    --foreground: #E2E8F0;
-
-    --card: #13141F;
-    --card-foreground: #E2E8F0;
-
-    --popover: #13141F;
-    --popover-foreground: #E2E8F0;
-
-    --primary: #7595FF;
-    --primary-foreground: #0B0C15;
-
-    --secondary: #1E2030;
-    --secondary-foreground: #E2E8F0;
-
-    --muted: #1E2030;
-    --muted-foreground: #94A3B8;
-
-    --accent: #2D3142;
-    --accent-foreground: #E2E8F0;
-
-    --destructive: #EF4444;
-    --destructive-foreground: #E2E8F0;
-
-    --border: #2D3142;
-    --input: #1E2030;
-    --ring: #7595FF;
+    
+    --radius: 2px;
   }
 
   * {
@@ -74,32 +42,92 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
   }
 }
 
 @layer utilities {
   .phantom-card {
-    @apply bg-card border border-white/10 shadow-xl shadow-black/5 dark:shadow-black/50 transition-colors duration-300;
+    @apply bg-surface border border-white/10 shadow-xl shadow-black/5 dark:shadow-black/50 transition-colors duration-300;
   }
 
   .phantom-input {
     @apply bg-black/30 border border-white/5 focus:border-primary focus:ring-1 focus:ring-[rgba(117,149,255,0.5)] transition-all duration-200 text-foreground placeholder:text-[rgba(148,163,184,0.5)];
   }
 
-  .phantom-button {
-    @apply bg-primary hover:brightness-110 text-primary-foreground font-semibold shadow-lg shadow-[rgba(117,149,255,0.2)] transition-all duration-200 active:scale-[0.98];
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(100px, -150px) scale(1.2); }
+    66% { transform: translate(-80px, 80px) scale(0.8); }
+    100% { transform: translate(0px, 0px) scale(1); }
   }
 
-  .phantom-button-secondary {
-    @apply bg-secondary hover:brightness-110 text-secondary-foreground font-medium transition-all duration-200;
+  .animate-blob {
+    animation: blob 15s infinite ease-in-out;
   }
 
-  .mesh-gradient {
-    background-color: var(--background);
-    background-image:
-      radial-gradient(at 0% 0%, hsla(226, 100%, 73%, 0.08) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, hsla(260, 100%, 73%, 0.08) 0px, transparent 50%),
-      radial-gradient(at 50% 50%, hsla(240, 100%, 73%, 0.05) 0px, transparent 50%);
+  .grid-pattern {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.04;
+  }
+
+  /* 3D Perspective Grid */
+  .perspective-grid {
+    perspective: 1000px;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .perspective-grid-inner {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background-image: 
+      linear-gradient(to right, rgba(117, 149, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(117, 149, 255, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: rotateX(60deg);
+    animation: grid-scroll 20s linear infinite;
+  }
+
+  @keyframes grid-scroll {
+    0% { transform: rotateX(60deg) translateY(0); }
+    100% { transform: rotateX(60deg) translateY(60px); }
+  }
+
+  /* Sweeping Scanline */
+  @keyframes scanline-sweep {
+    0% { transform: translateY(-100vh); }
+    100% { transform: translateY(100vh); }
+  }
+
+  .scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 30vh;
+    background: linear-gradient(to bottom, transparent, rgba(117, 149, 255, 0.05), transparent);
+    animation: scanline-sweep 6s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  
+  .animation-delay-4000 {
+    animation-delay: 4s;
   }
 }
 

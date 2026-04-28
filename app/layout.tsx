@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Web3Provider } from "@/contexts/web3-context";
 import { Navigation } from "@/components/navigation";
-import { RelayerStatusBar } from "@/components/RelayerStatusBar";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -137,7 +136,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://va.vercel-insights.com" />
         <script
@@ -154,7 +153,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans bg-background text-foreground`}
         suppressHydrationWarning
       >
         <a
@@ -164,7 +163,6 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Web3Provider>
-          <RelayerStatusBar />
           <Navigation />
           {children}
         </Web3Provider>

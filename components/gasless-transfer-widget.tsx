@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { 
-  Wallet, 
   ArrowRight, 
   TrendingUp, 
   Info, 
@@ -15,6 +14,14 @@ import {
   ExternalLink,
   RefreshCw
 } from "lucide-react"
+
+const WalletIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M19 7H5C3.89543 7 3 7.89543 3 9V17C3 18.1046 3.89543 19 5 19H19C20.1046 19 21 18.1046 21 17V9C21 7.89543 20.1046 7 19 7Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M3 11V5C3 3.89543 3.89543 3 5 3H15L21 9V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="17.5" cy="13.5" r="1.5" fill="currentColor"/>
+  </svg>
+)
 import { useWeb3 } from '@/contexts/web3-context'
 import { ethers } from 'ethers'
 import { 
@@ -753,7 +760,9 @@ export function GaslessTransferWidget() {
         {/* Connection Status */}
         {!isConnected ? (
           <div className="text-center space-y-4">
-            <Wallet className="w-12 h-12 text-[#10b981] mx-auto" />
+            <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto text-primary">
+               <WalletIcon />
+            </div>
             <div className="space-y-2">
               <p className="text-white font-semibold">Connect Your Wallet</p>
               <p className="text-gray-400 text-sm">Connect MetaMask to start sending tokens without gas fees</p>
@@ -770,8 +779,8 @@ export function GaslessTransferWidget() {
                 </>
               ) : (
                 <>
-                  <Wallet className="w-4 h-4 mr-2" />
-                  Connect Wallet
+                  <WalletIcon />
+                  <span className="ml-2">Connect Wallet</span>
                 </>
               )}
             </Button>
